@@ -485,6 +485,8 @@ class SnackDashGame {
             
             // 检查订单是否超时
             if (this.orderTimeLeft <= 0) {
+                // 立即将时间重置为合法正值，防止后续操作中时间仍为负值
+                this.orderTimeLeft = this.orderTimeLimit;
                 this.timeoutOrders++;
                 this.score = Math.max(0, this.score - 20);
                 this.generateOrder();
