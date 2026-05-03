@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    position: relative;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    width: 800px;
+    max-width: 100%;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+    color: white;
+    font-weight: bold;
+}
+
+.score-display, .timer-display, .level-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+}
+
+#score-value, #timer-value, #level-value {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.order-panel {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#order-label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #495057;
+}
+
+.order-timer {
+    width: 150px;
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.order-timer-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #51cf66, #ffd43b, #ff6b6b);
+    transition: width 0.1s linear;
+    width: 100%;
+}
+
+.order-items {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.order-item.completed {
+    background: #d4edda;
+    border: 2px solid #51cf66;
+}
+
+.order-item-icon {
+    font-size: 24px;
+}
+
+.order-item-count {
+    font-weight: bold;
+    color: #495057;
+}
+
+#game-canvas {
+    display: block;
+    background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 100%);
+    cursor: none;
+}
+
+.start-screen, .game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 40px;
+}
+
+.game-title {
+    font-size: 48px;
+    font-weight: bold;
+    color: #ff6b6b;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-subtitle {
+    font-size: 24px;
+    color: #6c757d;
+    margin-bottom: 30px;
+}
+
+.game-description {
+    text-align: center;
+    color: #495057;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.start-button, .restart-button {
+    padding: 15px 50px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.start-button:hover, .restart-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.game-over-title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #ff6b6b;
+    margin-bottom: 20px;
+}
+
+.final-score {
+    font-size: 28px;
+    font-weight: bold;
+    color: #495057;
+    margin-bottom: 30px;
+}
+
+#final-score-value {
+    color: #ff6b6b;
+}
+
+.game-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    color: #6c757d;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #495057;
+}
+
+@media (max-width: 850px) {
+    .game-container {
+        width: 100%;
+        border-radius: 0;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+    
+    .order-items {
+        justify-content: center;
+    }
+    
+    .game-stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

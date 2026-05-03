@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnackDash - 零食冲刺</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="score-display">
+                <span id="score-label">得分:</span>
+                <span id="score-value">0</span>
+            </div>
+            <div class="timer-display">
+                <span id="timer-label">游戏时间:</span>
+                <span id="timer-value">00:00</span>
+            </div>
+            <div class="level-display">
+                <span id="level-label">难度:</span>
+                <span id="level-value">1</span>
+            </div>
+        </div>
+        
+        <div class="order-panel" id="order-panel">
+            <div class="order-header">
+                <span id="order-label">当前订单</span>
+                <div class="order-timer">
+                    <div class="order-timer-bar" id="order-timer-bar"></div>
+                </div>
+            </div>
+            <div class="order-items" id="order-items">
+                <!-- 订单物品将在这里动态生成 -->
+            </div>
+        </div>
+        
+        <canvas id="game-canvas"></canvas>
+        
+        <div class="start-screen" id="start-screen">
+            <h1 class="game-title">🎮 SnackDash</h1>
+            <h2 class="game-subtitle">零食冲刺</h2>
+            <p class="game-description">
+                控制角色接住正确的零食完成订单！<br>
+                使用 ← → 方向键或 A D 键移动<br>
+                在时间限制内完成订单得分
+            </p>
+            <button class="start-button" id="start-button">开始游戏</button>
+        </div>
+        
+        <div class="game-over-screen" id="game-over-screen" style="display: none;">
+            <h1 class="game-over-title">游戏结束</h1>
+            <div class="final-score">
+                <span id="final-score-label">最终得分:</span>
+                <span id="final-score-value">0</span>
+            </div>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">完成订单:</span>
+                    <span class="stat-value" id="completed-orders">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">接错食物:</span>
+                    <span class="stat-value" id="wrong-items">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">超时订单:</span>
+                    <span class="stat-value" id="timeout-orders">0</span>
+                </div>
+            </div>
+            <button class="restart-button" id="restart-button">重新开始</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
